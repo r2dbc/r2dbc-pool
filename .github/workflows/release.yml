@@ -27,6 +27,7 @@ jobs:
         env:
           SONATYPE_USER: ${{ secrets.SONATYPE_USER }}
           SONATYPE_PASSWORD: ${{ secrets.SONATYPE_PASSWORD }}
-          GPG_KEY_BASE64: ${{ secrets.GPG_KEY_BASE64 }}
-          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+          GPG_PRIVATE_SUBKEY: ${{ secrets.GPG_PRIVATE_SUBKEY }}
+          GPG_SUBKEYID: ${{ vars.GPG_SUBKEYID }}
+          MAVEN_GPG_PASSPHRASE: ${{ secrets.GPG_SUBKEY_PASSPHRASE }}
         run: ci/build-and-deploy-to-maven-central.sh
