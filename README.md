@@ -189,7 +189,10 @@ _Also see [CONTRIBUTING.adoc](https://github.com/r2dbc/.github/blob/main/CONTRIB
 
 ## Staging to Maven Central
 
-To stage a release to Maven Central, you need to create a release tag (release version) that contains the desired state and version numbers (`mvn versions:set versions:commit -q -o -DgenerateBackupPoms=false -DnewVersion=x.y.z.(RELEASE|Mnnn|RCnnn`) and force-push it to the `release-0.x` branch. This push will trigger a Maven staging build (see `build-and-deploy-to-maven-central.sh`).
+To publish a release to Maven Central, you need to create a release tag (release version) that contains the desired
+state and version numbers
+(`mvn versions:set versions:commit -q -o -DgenerateBackupPoms=false -DnewVersion=x.y.z.(RELEASE|Mnnn|RCnnn`). This push
+will trigger a Maven build (see `build-and-deploy-to-maven-central.sh`).
 
 ## License
 This project is released under version 2.0 of the [Apache License][l].
