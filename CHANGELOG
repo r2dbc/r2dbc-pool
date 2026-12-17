@@ -1,6 +1,10 @@
 R2DBC Pool Changelog
 =============================
 
+1.0.3.RELEASE
+------------------
+- `Wrapped` in `ConnectionPool` unwrapping doesn't guard against implementations returning `this` #220
+
 1.0.2.RELEASE
 ------------------
 * Explore acquisition scheduler offloading #217
