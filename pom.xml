@@ -175,6 +175,7 @@
                     <release>8</release>
                 </configuration>
             </plugin>
+
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-jar-plugin</artifactId>
@@ -192,11 +193,13 @@
                     </archive>
                 </configuration>
             </plugin>
+
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-deploy-plugin</artifactId>
                 <version>3.2.0</version>
             </plugin>
+
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-enforcer-plugin</artifactId>
@@ -218,18 +221,26 @@
                     </execution>
                 </executions>
             </plugin>
+
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-javadoc-plugin</artifactId>
                 <version>3.12.0</version>
                 <configuration>
-                    <links>
-                        <link>https://r2dbc.io/spec/${r2dbc-spi.version}/api/</link>
-                        <link>https://projectreactor.io/docs/core/release/api/</link>
-                        <link>
-                            https://www.reactive-streams.org/reactive-streams-1.0.3-javadoc/
-                        </link>
-                    </links>
+                    <offlineLinks>
+                        <offlineLink>
+                            <url>https://r2dbc.io/spec/${r2dbc-spi.version}/api/</url>
+                            <location>${javadoc.offline-links.directory}/r2dbc-spi</location>
+                        </offlineLink>
+                        <offlineLink>
+                            <url>https://projectreactor.io/docs/core/release/api/</url>
+                            <location>${javadoc.offline-links.directory}/reactor-core</location>
+                        </offlineLink>
+                        <offlineLink>
+                            <url>https://www.reactive-streams.org/reactive-streams-1.0.4-javadoc/</url>
+                            <location>${javadoc.offline-links.directory}/reactive-streams</location>
+                        </offlineLink>
+                    </offlineLinks>
                     <doclint>-missing</doclint>
                     <javadocVersion>1.8</javadocVersion>
                 </configuration>
@@ -242,6 +253,7 @@
                     </execution>
                 </executions>
             </plugin>
+
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-source-plugin</artifactId>
@@ -255,6 +267,7 @@
                     </execution>
                 </executions>
             </plugin>
+
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
@@ -266,6 +279,7 @@
                     </includes>
                 </configuration>
             </plugin>
+
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>flatten-maven-plugin</artifactId>
@@ -297,6 +311,7 @@
                     </execution>
                 </executions>
             </plugin>
+
             <plugin>
                 <groupId>org.sonatype.central</groupId>
                 <artifactId>central-publishing-maven-plugin</artifactId>
@@ -309,6 +324,7 @@
                 </configuration>
             </plugin>
         </plugins>
+
         <resources>
             <resource>
                 <directory>${project.basedir}</directory>
@@ -320,7 +336,7 @@
                 <targetPath>META-INF</targetPath>
             </resource>
             <resource>
-                <directory>${project.basedir}/src/main/resources</directory>
+                <directory>src/main/resources</directory>
             </resource>
         </resources>
     </build>
@@ -329,6 +345,7 @@
 
         <profile>
             <id>snapshot</id>
+
             <build>
                 <plugins>
                     <plugin>
@@ -341,6 +358,7 @@
 
         <profile>
             <id>central</id>
+
             <build>
                 <pluginManagement>
                     <plugins>
