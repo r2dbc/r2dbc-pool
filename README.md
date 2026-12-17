@@ -1,4 +1,4 @@
-# Reactive Relational Database Connectivity Connection Pool Implementation [![Java CI with Maven](https://github.com/r2dbc/r2dbc-pool/workflows/Java%20CI%20with%20Maven/badge.svg?branch=main)](https://github.com/r2dbc/r2dbc-pool/actions?query=workflow%3A%22Java+CI+with+Maven%22+branch%3Amain) ![Maven Central](https://img.shields.io/maven-central/v/io.r2dbc/r2dbc-pool)
+# Reactive Relational Database Connectivity Connection Pool Implementation [![Java CI with Maven](https://github.com/r2dbc/r2dbc-pool/workflows/Java%20CI%20with%20Maven/badge.svg?branch=main)](https://github.com/r2dbc/r2dbc-pool/actions?query=workflow%3A%22Java+CI+with+Maven%22+branch%3Amain) [![Maven Central](https://img.shields.io/maven-central/v/io.r2dbc/r2dbc-pool)](https://central.sonatype.com/artifact/io.r2dbc/r2dbc-pool)
 
 This project contains a [R2DBC][r] connection pool using `reactor-pool` for reactive connection pooling.
 
@@ -123,7 +123,7 @@ ConnectionPool pool = new ConnectionPool(configuration);
 
 ### Maven configuration
 
-Artifacts can be found on [Maven Central](https://search.maven.org/search?q=r2dbc-pool):
+Artifacts can be found on [Maven Central](https://central.sonatype.com/search?q=r2dbc-pool).
 
 ```xml
 <dependency>
@@ -143,9 +143,9 @@ If you'd rather like the latest snapshots of the upcoming major version, use our
 </dependency>
 
 <repository>
-  <id>sonatype-nexus-snapshots</id>
-  <name>Sonatype OSS Snapshot Repository</name>
-  <url>https://oss.sonatype.org/content/repositories/snapshots</url>
+  <id>central-portal-snapshots</id>
+  <name>Central Portal Snapshots</name>
+  <url>https://central.sonatype.com/repository/maven-snapshots/</url>
 </repository>
 ```
 
@@ -177,24 +177,23 @@ Attach a link to your code or a compressed file containing your code.
 ## Building from Source
 
 You don't need to build from source to use R2DBC Pool (binaries in Maven Central), but if you want to try out the latest and greatest, R2DBC Pool can be easily built with the
-[maven wrapper](https://github.com/takari/maven-wrapper). You also need JDK 1.8.
+[maven wrapper](https://github.com/takari/maven-wrapper). You also need JDK 17.
 
 ```bash
  $ ./mvnw clean install
 ```
 
-If you want to build with the regular `mvn` command, you will need [Maven v3.5.0 or above](https://maven.apache.org/run-maven/index.html).
+If you want to build with the regular `mvn` command, you will
+need [Maven v3.10.0 or above](https://maven.apache.org/run-maven/index.html).
 
 _Also see [CONTRIBUTING.adoc](https://github.com/r2dbc/.github/blob/main/CONTRIBUTING.adoc) if you wish to submit pull requests. Commits require `Signed-off-by` (`git commit -s`) to ensure [Developer Certificate of Origin](https://developercertificate.org/)._
 
-## Staging to Maven Central
+## Publishing to Maven Central
 
-To publish a release to Maven Central, you need to create a release tag (release version) that contains the desired
-state and version numbers
-(`mvn versions:set versions:commit -q -o -DgenerateBackupPoms=false -DnewVersion=x.y.z.(RELEASE|Mnnn|RCnnn`). This push
-will trigger a Maven build (see `build-and-deploy-to-maven-central.sh`).
+Set the project version to `x.y.z.RELEASE` and push the matching `vx.y.z.RELEASE` tag to publish to Maven Central.
+Pushing to the `release` branch also triggers publication and supports milestone and release candidate versions.
 
 ## License
-This project is released under version 2.0 of the [Apache License][l].
 
-[l]: https://www.apache.org/licenses/LICENSE-2.0
+R2DBC Pool is Open Source software released under
+the [Apache 2.0 license](https://www.apache.org/licenses/LICENSE-2.0.html).
