@@ -1,4 +1,4 @@
-# Reactive Relational Database Connectivity Connection Pool Implementation [![Java CI with Maven](https://github.com/r2dbc/r2dbc-pool/workflows/Java%20CI%20with%20Maven/badge.svg?branch=main)](https://github.com/r2dbc/r2dbc-pool/actions?query=workflow%3A%22Java+CI+with+Maven%22+branch%3Amain) [![Maven Central](https://maven-badges.herokuapp.com/maven-central/io.r2dbc/r2dbc-pool/badge.svg)](https://maven-badges.herokuapp.com/maven-central/io.r2dbc/r2dbc-pool)
+# Reactive Relational Database Connectivity Connection Pool Implementation [![Java CI with Maven](https://github.com/r2dbc/r2dbc-pool/workflows/Java%20CI%20with%20Maven/badge.svg?branch=main)](https://github.com/r2dbc/r2dbc-pool/actions?query=workflow%3A%22Java+CI+with+Maven%22+branch%3Amain) ![Maven Central](https://img.shields.io/maven-central/v/io.r2dbc/r2dbc-pool)
 
 This project contains a [R2DBC][r] connection pool using `reactor-pool` for reactive connection pooling.
 
@@ -159,6 +159,8 @@ Having trouble with R2DBC? We'd love to help!
   tagged with [`r2dbc`](https://stackoverflow.com/tags/r2dbc). 
   You can also chat with the community on [Gitter](https://gitter.im/r2dbc/r2dbc).
 * Report bugs with R2DBC Pool at [github.com/r2dbc/r2dbc-pool/issues](https://github.com/r2dbc/r2dbc-pool/issues).
+
+Use [R2DBC PGP public keys](https://r2dbc.io/gpg-keys/) to verify artifact signatures.
 
 ## Reporting Issues
 
