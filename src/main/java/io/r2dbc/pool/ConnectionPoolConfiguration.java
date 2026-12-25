@@ -153,11 +153,25 @@ public final class ConnectionPoolConfiguration {
         return this.allocatorSubscribeOn;
     }
 
-    int getAcquireRetry() {
+    /**
+     * Returns the number of acquire retries if the first acquire attempt fails.
+     *
+     * @return the number of acquire retries, {@code 0} if retries are disabled
+     * @since 1.1
+     */
+    public int getAcquireRetry() {
         return this.acquireRetry;
     }
 
-    Duration getBackgroundEvictionInterval() {
+    /**
+     * Returns the configured background eviction interval. A negative value (the default) indicates that the pool falls back to
+     * {@link #getMaxIdleTime() maxIdleTime} as interval if it is positive, and otherwise does not evict in the background.
+     * {@link Duration#ZERO} indicates that background eviction is disabled.
+     *
+     * @return the background eviction interval
+     * @since 1.1
+     */
+    public Duration getBackgroundEvictionInterval() {
         return this.backgroundEvictionInterval;
     }
 
@@ -173,35 +187,86 @@ public final class ConnectionPoolConfiguration {
         return this.customizer;
     }
 
-    int getInitialSize() {
+    /**
+     * Returns the initial connection pool size.
+     *
+     * @return the initial connection pool size
+     * @since 1.1
+     */
+    public int getInitialSize() {
         return this.initialSize;
     }
 
-    int getMinIdle() {
+    /**
+     * Returns the minimal number of idle connections.
+     *
+     * @return the minimal number of idle connections
+     * @since 1.1
+     */
+    public int getMinIdle() {
         return this.minIdle;
     }
 
-    int getMaxSize() {
+    /**
+     * Returns the maximal connection pool size. The value is always greater than zero.
+     *
+     * @return the maximal connection pool size
+     * @since 1.1
+     */
+    public int getMaxSize() {
         return this.maxSize;
     }
 
-    Duration getMaxAcquireTime() {
+    /**
+     * Returns the {@link Duration timeout} for acquiring a {@link Connection} from the pool. A negative value indicates no timeout.
+     *
+     * @return the acquire timeout
+     * @since 1.1
+     */
+    public Duration getMaxAcquireTime() {
         return this.maxAcquireTime;
     }
 
-    Duration getMaxCreateConnectionTime() {
+    /**
+     * Returns the {@link Duration timeout} for creating a new {@link Connection} from the underlying {@link ConnectionFactory}. A negative value
+     * indicates no timeout.
+     *
+     * @return the connection creation timeout
+     * @since 1.1
+     */
+    public Duration getMaxCreateConnectionTime() {
         return this.maxCreateConnectionTime;
     }
 
-    Duration getMaxIdleTime() {
+    /**
+     * Returns the maximal {@link Duration idle time} of a pooled {@link Connection} before it is eligible for eviction. A negative value indicates
+     * no idle timeout, {@link Duration#ZERO} indicates immediate eviction.
+     *
+     * @return the maximal idle time
+     * @since 1.1
+     */
+    public Duration getMaxIdleTime() {
         return this.maxIdleTime;
     }
 
-    Duration getMaxLifeTime() {
+    /**
+     * Returns the maximal {@link Duration lifetime} of a pooled {@link Connection}. A negative value indicates no lifetime limit, {@link Duration#ZERO}
+     * indicates immediate eviction.
+     *
+     * @return the maximal lifetime
+     * @since 1.1
+     */
+    public Duration getMaxLifeTime() {
         return this.maxLifeTime;
     }
 
-    Duration getMaxValidationTime() {
+    /**
+     * Returns the {@link Duration timeout} for validating a {@link Connection} from the pool. A negative value indicates no timeout.
+     *
+     * @return the validation timeout
+     * @since 1.1
+     */
+    public Duration getMaxValidationTime() {
         return this.maxValidationTime;
     }
 
@@ -209,8 +274,14 @@ public final class ConnectionPoolConfiguration {
         return this.metricsRecorder;
     }
 
+    /**
+     * Returns the name of the connection pool.
+     *
+     * @return the name of the connection pool, or {@code null} if not configured
+     * @since 1.1
+     */
     @Nullable
-    String getName() {
+    public String getName() {
         return this.name;
     }
 
@@ -224,17 +295,58 @@ public final class ConnectionPoolConfiguration {
         return this.preRelease;
     }
 
-    boolean isRegisterJmx() {
+    /**
+     * Returns whether the connection pool registers itself to JMX.
+     *
+     * @return {@code true} if the connection pool registers itself to JMX
+     * @since 1.1
+     */
+    public boolean isRegisterJmx() {
         return this.registerJmx;
     }
 
-    ValidationDepth getValidationDepth() {
+    /**
+     * Returns the {@link ValidationDepth} used for {@link Connection#validate(ValidationDepth) connection validation}.
+     *
+     * @return the validation depth
+     * @since 1.1
+     */
+    public ValidationDepth getValidationDepth() {
         return this.validationDepth;
     }
 
+    /**
+     * Returns the validation query. A non-empty validation query takes precedence over {@link Connection#validate(ValidationDepth)}; if the query
+     * is {@code null} or empty, connections are validated using {@link #getValidationDepth() validationDepth}.
+     *
+     * @return the validation query, or {@code null} if not configured
+     * @since 1.1
+     */
     @Nullable
-    String getValidationQuery() {
+    public String getValidationQuery() {
         return this.validationQuery;
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append(getClass().getSimpleName());
+        sb.append(" [name=").append(this.name);
+        sb.append(", initialSize=").append(this.initialSize);
+        sb.append(", minIdle=").append(this.minIdle);
+        sb.append(", maxSize=").append(this.maxSize);
+        sb.append(", acquireRetry=").append(this.acquireRetry);
+        sb.append(", maxAcquireTime=").append(this.maxAcquireTime);
+        sb.append(", maxCreateConnectionTime=").append(this.maxCreateConnectionTime);
+        sb.append(", maxIdleTime=").append(this.maxIdleTime);
+        sb.append(", maxLifeTime=").append(this.maxLifeTime);
+        sb.append(", maxValidationTime=").append(this.maxValidationTime);
+        sb.append(", backgroundEvictionInterval=").append(this.backgroundEvictionInterval);
+        sb.append(", validationDepth=").append(this.validationDepth);
+        sb.append(", validationQuery=").append(this.validationQuery);
+        sb.append(", registerJmx=").append(this.registerJmx);
+        sb.append("]");
+        return sb.toString();
     }
 
     /**

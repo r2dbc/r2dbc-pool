@@ -86,6 +86,56 @@ final class ConnectionPoolConfigurationUnitTests {
     }
 
     @Test
+    void shouldExposeConfiguredValues() {
+        ConnectionFactory connectionFactoryMock = mock(ConnectionFactory.class);
+        ConnectionPoolConfiguration configuration = ConnectionPoolConfiguration.builder(connectionFactoryMock)
+            .name("bar")
+            .initialSize(2)
+            .minIdle(1)
+            .maxSize(20)
+            .acquireRetry(3)
+            .maxAcquireTime(Duration.ofSeconds(2))
+            .maxCreateConnectionTime(Duration.ofSeconds(3))
+            .maxIdleTime(Duration.ofSeconds(4))
+            .maxLifeTime(Duration.ofSeconds(5))
+            .maxValidationTime(Duration.ofSeconds(6))
+            .backgroundEvictionInterval(Duration.ofSeconds(7))
+            .validationDepth(ValidationDepth.REMOTE)
+            .validationQuery("SELECT 1")
+            .registerJmx(true)
+            .build();
+
+        assertThat(configuration.getName()).isEqualTo("bar");
+        assertThat(configuration.getInitialSize()).isEqualTo(2);
+        assertThat(configuration.getMinIdle()).isEqualTo(1);
+        assertThat(configuration.getMaxSize()).isEqualTo(20);
+        assertThat(configuration.getAcquireRetry()).isEqualTo(3);
+        assertThat(configuration.getMaxAcquireTime()).isEqualTo(Duration.ofSeconds(2));
+        assertThat(configuration.getMaxCreateConnectionTime()).isEqualTo(Duration.ofSeconds(3));
+        assertThat(configuration.getMaxIdleTime()).isEqualTo(Duration.ofSeconds(4));
+        assertThat(configuration.getMaxLifeTime()).isEqualTo(Duration.ofSeconds(5));
+        assertThat(configuration.getMaxValidationTime()).isEqualTo(Duration.ofSeconds(6));
+        assertThat(configuration.getBackgroundEvictionInterval()).isEqualTo(Duration.ofSeconds(7));
+        assertThat(configuration.getValidationDepth()).isEqualTo(ValidationDepth.REMOTE);
+        assertThat(configuration.getValidationQuery()).isEqualTo("SELECT 1");
+        assertThat(configuration.isRegisterJmx()).isTrue();
+    }
+
+    @Test
+    void shouldRenderConfiguredValuesInToString() {
+        ConnectionFactory connectionFactoryMock = mock(ConnectionFactory.class);
+        ConnectionPoolConfiguration configuration = ConnectionPoolConfiguration.builder(connectionFactoryMock)
+            .name("bar")
+            .maxSize(20)
+            .maxIdleTime(Duration.ofSeconds(4))
+            .validationQuery("SELECT 1")
+            .build();
+
+        assertThat(configuration.toString()).startsWith("ConnectionPoolConfiguration [")
+            .contains("name=bar", "maxSize=20", "maxIdleTime=PT4S", "validationQuery=SELECT 1");
+    }
+
+    @Test
     void constructorNoConnectionFactory() {
         assertThatIllegalArgumentException().isThrownBy(() -> ConnectionPoolConfiguration.builder(null))
             .withMessage("ConnectionFactory must not be null");
