@@ -58,6 +58,8 @@ public class ConnectionPool implements ConnectionFactory, Disposable, Closeable,
 
     private static final String HOOK_ON_DROPPED = "reactor.onNextDropped.local";
 
+    private final ConnectionPoolConfiguration configuration;
+
     private final ConnectionFactory factory;
 
     private final InstrumentedPool<Connection> connectionPool;
@@ -84,6 +86,7 @@ public class ConnectionPool implements ConnectionFactory, Disposable, Closeable,
     @SuppressWarnings("unchecked")
     public ConnectionPool(ConnectionPoolConfiguration configuration) {
         this.connectionPool = createConnectionPool(Assert.requireNonNull(configuration, "ConnectionPoolConfiguration must not be null"));
+        this.configuration = configuration;
         this.factory = configuration.getConnectionFactory();
         this.maxAcquireTime = configuration.getMaxAcquireTime();
         this.maxValidationTime = configuration.getMaxValidationTime();
@@ -406,6 +409,20 @@ public class ConnectionPool implements ConnectionFactory, Disposable, Closeable,
         sb.append(this.factory.getMetadata().getName());
         sb.append("]");
         return sb.toString();
+    }
+
+    /**
+     * Returns the {@link ConnectionPoolConfiguration} this pool was created with. Useful to report the pool configuration alongside
+     * {@link #getMetrics() metrics}, for example in monitoring or health endpoints.
+     * <p>
+     * Note that a {@link ConnectionPoolConfiguration.Builder#customizer(Consumer) customizer} may alter the effective behavior of the underlying
+     * pool beyond what is reflected by the returned configuration.
+     *
+     * @return the connection pool configuration.
+     * @since 1.1
+     */
+    public ConnectionPoolConfiguration getConfiguration() {
+        return this.configuration;
     }
 
     /**

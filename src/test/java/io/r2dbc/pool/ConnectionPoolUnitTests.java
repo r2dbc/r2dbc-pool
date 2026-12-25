@@ -94,6 +94,19 @@ final class ConnectionPoolUnitTests {
     }
 
     @Test
+    void shouldReturnConfiguration() {
+
+        ConnectionFactory connectionFactoryMock = mock(ConnectionFactory.class);
+        when(connectionFactoryMock.create()).thenReturn((Mono) Mono.just(ConnectionFactory.class));
+
+        ConnectionPoolConfiguration configuration = ConnectionPoolConfiguration.builder(connectionFactoryMock).name("bar").build();
+        ConnectionPool pool = new ConnectionPool(configuration);
+
+        assertThat(pool.getConfiguration()).isSameAs(configuration);
+        assertThat(pool.getConfiguration().getName()).isEqualTo("bar");
+    }
+
+    @Test
     @SuppressWarnings("unchecked")
     void shouldCreateConnection() {
 
